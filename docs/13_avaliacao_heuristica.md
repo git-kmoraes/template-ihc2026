@@ -1,7 +1,7 @@
 # Entrega 13 — Avaliação de IHC por inspeção heurística
 
 **Data:** 29/11/2026
-**Status:** ⬜ não iniciada  
+**Status:** parcialmente concluido
 **Responsabilidade:** 1 avaliação completa por integrante, sobre todas as telas/estados relevantes do projeto.
 
 ## Objetivo da atividade
@@ -99,18 +99,27 @@ Ao justificar, considere **frequência, impacto e persistência** do problema no
 ### 5. Declaração de violações
 
 | ID | Heurística | Tela/estado | Problema observado | Evidência | Severidade | Justificativa da severidade | Recomendação |
-|---|---|---|---|---|---:|---|---|
-| V01 | H1 | {{F02}} | {{o que ocorre, em que ação e qual consequência}} | ![print](../assets/13_heuristica/v01.svg) | 3 | {{frequência/impacto/persistência}} | {{correção específica}} |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| V01 | H8 — Estética e design minimalista | F01 e início da funcionária | O texto “opções do protótipo de papel” faz referência ao trabalho acadêmico, e não ao contexto de uso do aplicativo | [F01](../assets/11_figma/F01_inicio_revisada.png) e [início da funcionária](../assets/11_figma/inicio_funcionaria.png) | 1 | Prejudica a naturalidade da interface, mas não interfere na execução das tarefas | Substituir por “Escolha o que deseja fazer” |
+| V02 | H1 — Visibilidade do estado do sistema | F03 — Carregamento da busca | A tela apresenta avisos sobre instabilidade na conexão durante o carregamento normal, mesmo sem ocorrência de erro | [F03](../assets/11_figma/F03_carregando.png) | 2 | Pode levar o usuário a interpretar o carregamento como uma falha, embora a busca continue normalmente | Exibir avisos de instabilidade somente em situações de falha ou demora excepcional |
+| V03 | H1 — Visibilidade do estado do sistema | F05 → F11 — Salvar busca | A opção “Salvar busca e acompanhar” direciona o usuário para um pedido de complemento sem confirmar o salvamento da busca ou explicar sua associação ao pedido AP-2026-118 | [F05](../assets/11_figma/F05_sem_resultados.png) e [F11](../assets/11_figma/F11_status_complemento.png) | 2 | O usuário precisa deduzir o resultado da ação realizada | Confirmar o salvamento, informar o código da solicitação e indicar onde acompanhá-la |
+| V04 | H6 — Reconhecimento em vez de memorização | F15 — Análise de correspondência | Os cartões dos relatos são clicáveis, mas não apresentam indicação visual de que permitem acessar a comparação | [F15](../assets/11_figma/F15_fila_t03.png) e [F16](../assets/11_figma/F16_comparacao_t03.png) | 2 | Dificulta a identificação da próxima ação e pode atrasar o início da comparação | Incluir a ação “Comparar relatos” ou outro indicador visual de navegação |
+| V05 | H5 — Prevenção de erros | F16 — Comparação dos relatos | A confirmação de propriedade está disponível mesmo com um sinal pendente de verificação, sem opção para solicitar informações complementares | [F16](../assets/11_figma/F16_comparacao_t03.png) e [F17](../assets/11_figma/F17_confirmar_devolucao.png) | 3 | Pode resultar na confirmação incorreta da propriedade e na devolução do item à pessoa errada | Impedir a confirmação enquanto houver pendências e disponibilizar a opção “Solicitar complemento” |
+| V06 | H5 — Prevenção de erros | F17 — Conclusão da devolução | É possível confirmar a devolução sem identificar o responsável institucional pela entrega | [F17](../assets/11_figma/F17_confirmar_devolucao.png) e [F18](../assets/11_figma/F18_fim_t03.png) | 3 | Compromete a segurança e a rastreabilidade da devolução | Exigir a identificação do responsável institucional antes de permitir a confirmação |
+| V07 | H1 — Visibilidade do estado do sistema | F13 e F14 — Encaminhamento do item | O registro é apresentado como concluído, embora o local de guarda e o responsável pelo recebimento ainda estejam indefinidos | [F13](../assets/11_figma/F13_revisao_t02.png) e [F14](../assets/11_figma/F14_sucesso_t02.png) | 3 | O usuário conclui o registro, mas não recebe as informações necessárias para encaminhar o item encontrado | Informar o local e o responsável pelo recebimento ou diferenciar o registro concluído do encaminhamento pendente |
+| V08 | H4 — Consistência e padrões | F19 — Histórico | O histórico apresenta o caso AP-024 com o status “Possível correspondência”, enquanto as telas de origem apresentam o pedido AP-2026-118, inclusive após a conclusão da devolução | [F11](../assets/11_figma/F11_status_complemento.png), [F18](../assets/11_figma/F18_fim_t03.png) e [F19](../assets/11_figma/F19_historico.png) | 3 | A divergência entre os identificadores e os estados dos pedidos compromete a confiabilidade das informações | Apresentar o histórico correspondente ao pedido consultado, mantendo seu identificador e status atualizados |
+| V09 | H3 — Controle e liberdade do usuário | F20 — Rascunho salvo | O botão “Continuar preenchendo” não responde, impedindo a retomada do formulário após o salvamento do rascunho | [F20](../assets/11_figma/F20_rascunho.png) e [F12](../assets/11_figma/F12_registrar.png) | 3 | Impede a continuidade da tarefa pelo caminho previsto e pode levar ao abandono do registro | Permitir o retorno à F12 com os dados preenchidos e disponibilizar o rascunho em “Minhas solicitações” |
 
 **Qualidade do relato:** o problema deve ser observável e localizado. Evite “interface confusa” sem dizer **o que**, **onde**, **quando** e **para quem**.
 
 ### 6. Boas práticas — heurísticas não violadas (atividade didática)
 
-| Heurística sem violação | Exemplo no sistema | Evidência | Por que atende |
+| Heurística sem violação registrada | Exemplo no sistema | Evidência | Por que atende |
 |---|---|---|---|
-| {{H4}} | {{...}} | {{print}} | {{...}} |
+| H2 — Correspondência entre o sistema e o mundo real | Uso de expressões como “Buscar item perdido”, “Registrar item encontrado” e “Confirmar devolução” | F01, F12 e F17 | Utiliza uma linguagem familiar ao usuário e adequada ao contexto de perda e recuperação de objetos |
+| H7 — Flexibilidade e eficiência de uso | Acesso direto às principais tarefas pela tela inicial e utilização de filtros na busca | F01 e F02 | Facilita o acesso às funcionalidades e permite direcionar a busca conforme a necessidade do usuário |
+| H9 — Reconhecimento, diagnóstico e recuperação de erros | Disponibilização da opção “Tentar novamente” após falha de conexão | F06 | Permite recuperar a operação após uma falha |
 
-> Repita a seção para A02, A03... um avaliador por integrante.
 
 ## 7. Consolidação da equipe
 
@@ -118,8 +127,17 @@ Problemas iguais ou muito semelhantes encontrados por avaliadores diferentes dev
 
 | ID consolidado | Achados individuais | Heurística | Problema | Severidade final | Prioridade | Responsável pela correção |
 |---|---|---|---|---:|---|---|
-| HC01 | V01(A01), V04(A02) | H1 | {{...}} | {{...}} | alta | {{...}} |
+| HC01 | V05 (A01) | H5 | Confirmação de propriedade com pendência de verificação | 3 | Alta | A definir |
+| HC02 | V06 (A01) | H5 | Confirmação da devolução sem identificação do responsável institucional | 3 | Alta | A definir |
+| HC03 | V07 (A01) | H1 | Registro concluído sem definição do local de guarda e do responsável pelo recebimento | 3 | Alta | A definir |
+| HC04 | V08 (A01) | H4 | Divergência entre os dados do histórico e os dados da solicitação consultada | 3 | Alta | A definir |
+| HC05 | V09 (A01) | H3 | Impossibilidade de retomar o preenchimento do rascunho salvo | 3 | Alta | A definir |
+| HC06 | V02 (A01) | H1 | Exibição de aviso de conexão instável durante o carregamento normal | 2 | Baixa | A definir |
+| HC07 | V03 (A01) | H1 | Ausência de confirmação do salvamento da busca | 2 | Baixa | A definir |
+| HC08 | V04 (A01) | H6 | Ausência de indicação visual de interação nos cartões de relatos | 2 | Baixa | A definir |
+| HC09 | V01 (A01) | H8 | Uso de linguagem acadêmica nas telas iniciais do aplicativo | 1 | Baixa | A definir |
 
+A consolidação preliminar reúne nove problemas de usabilidade, sendo cinco de severidade 3, três de severidade 2 e um de severidade 1
 ## 8. Síntese e plano de melhoria
 
 - Quantidade de problemas por heurística e severidade.
