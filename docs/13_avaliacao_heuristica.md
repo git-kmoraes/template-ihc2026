@@ -1,6 +1,6 @@
 # Entrega 13 — Avaliação de IHC por inspeção heurística
 
-**Data:** {{dd/mm/aaaa}}  
+**Data:** 29/11/2026
 **Status:** ⬜ não iniciada  
 **Responsabilidade:** 1 avaliação completa por integrante, sobre todas as telas/estados relevantes do projeto.
 
@@ -46,11 +46,13 @@ Em TCCs técnicos, observe especialmente se a interface comunica o estado do pro
 
 | Item | Definição |
 |---|---|
-| Versão avaliada | {{link/commit/data}} |
-| Telas/estados | {{lista completa}} |
-| Fluxos | {{M01/M02...}} |
-| Dispositivo/viewport | {{...}} |
-| Avaliadores | {{nomes}} |
+| Versão avaliada | Protótipo desenvolvido no Figma e documentado na Entrega 11, de 29/11/2026 |
+| Telas/estados | F01 a F20 e tela inicial da funcionária, totalizando 21 telas |
+| Fluxos | M01: Recuperação de uma mochila perdida, contemplando T01, T02 e T03 |
+| Dispositivo/viewport | Interface de aplicativo móvel |
+| Avaliadores | Karen Moraes |
+
+A inspeção considera os fluxos de busca, registro, solicitação de recuperação, acompanhamento, análise de correspondências e devolução de objetos, incluindo estados alternativos de carregamento, erro, ausência de resultados e recuperação
 
 ## 3. Procedimento individual
 
@@ -80,18 +82,19 @@ Ao justificar, considere **frequência, impacto e persistência** do problema no
 
 ### 4. Matriz de cobertura das 10 heurísticas
 
-| Heurística | Telas/fluxos examinados | Houve violação? | IDs dos achados | Exemplo de boa prática se não violada |
-|---|---|---|---|---|
-| H1 | {{...}} | sim/não | {{V01...}} | {{...}} |
-| H2 | {{...}} | sim/não |  |  |
-| H3 | {{...}} | sim/não |  |  |
-| H4 | {{...}} | sim/não |  |  |
-| H5 | {{...}} | sim/não |  |  |
-| H6 | {{...}} | sim/não |  |  |
-| H7 | {{...}} | sim/não |  |  |
-| H8 | {{...}} | sim/não |  |  |
-| H9 | {{...}} | sim/não |  |  |
-| H10 | {{...}} | sim/não |  |  |
+| ID | Heurística | Aplicação no protótipo | Telas e tarefas | Contribuição para a usabilidade | Cobertura |
+|---|---|---|---|---|---|
+| H01 | Visibilidade do estado do sistema | Estados de carregamento, resultados, ausência de resultados, acompanhamento da solicitação e confirmação de ações. | T01: F03, F04, F11; T02: F14; T03: F18. | Permite compreender o estado atual do sistema e o resultado das ações realizadas. | Evidenciada |
+| H02 | Correspondência entre o sistema e o mundo real | Utilização de termos familiares, como buscar item perdido, registrar item encontrado, solicitar recuperação e confirmar devolução. | T01, T02 e T03: F01, F07, F12 e F17. | Aproxima a linguagem da interface do contexto real de perda, localização e devolução de objetos. | Evidenciada |
+| H03 | Controle e liberdade do usuário | Possibilidade de editar a busca, corrigir informações, retornar à comparação e continuar um preenchimento interrompido. | T01: F02, F04; T02: F12, F13, F20; T03: F16. | Permite revisar decisões e retornar a etapas anteriores sem concluir uma ação indesejada. | Parcial |
+| H04 | Consistência e padrões | Organização da navegação em ações recorrentes, como buscar, registrar, retornar e confirmar. | T01, T02 e T03: navegação global e botões de ação. | Favorece a previsibilidade das interações e a transferência de aprendizado entre tarefas. | Parcial |
+| H05 | Prevenção de erros | Revisão das informações antes do registro definitivo, comparação de itens e confirmação de propriedade e devolução. | T02: F13; T03: F15, F16 e F17. | Reduz a possibilidade de registros incorretos, associações indevidas e devoluções equivocadas. | Evidenciada |
+| H06 | Reconhecimento em vez de memorização | Exibição das opções de navegação, filtros, resultados de busca, detalhes dos objetos e possíveis correspondências. | T01: F01, F02, F04 e F07; T02 e T03: F14, F15 e F16. | Reduz a carga cognitiva ao disponibilizar informações necessárias à tomada de decisão. | Evidenciada |
+| H07 | Flexibilidade e eficiência de uso | Acesso direto às tarefas principais, utilização de filtros, consulta a solicitações e possibilidade de salvar rascunhos. | F01, F02, F11, F12, F19 e F20. | Reduz etapas desnecessárias e permite adequar a interação à disponibilidade e às necessidades do usuário. | Parcial |
+| H08 | Design estético e minimalista | Organização das tarefas em telas dedicadas e apresentação progressiva das informações ao longo dos fluxos. | T01, T02 e T03. | Busca concentrar a atenção do usuário nas informações e ações relevantes para cada etapa. | Requer validação visual |
+| H09 | Auxílio no reconhecimento, diagnóstico e recuperação de erros | Tratamento de conexão instável, opção de tentar novamente, ausência de resultados e possibilidade de editar os critérios de busca. | T01: estados alternativos de busca. | Oferece alternativas para recuperar a interação diante de falhas ou resultados insatisfatórios. | Evidenciada |
+| H10 | Ajuda e documentação | Orientações contextuais durante a execução das tarefas e disponibilização de informações de apoio ao usuário. | T01, T02 e T03. | Auxilia a compreensão dos procedimentos e das ações necessárias à conclusão das tarefas. | Requer validação |
+
 
 ### 5. Declaração de violações
 
