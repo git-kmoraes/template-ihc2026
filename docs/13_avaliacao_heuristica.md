@@ -46,7 +46,7 @@ Em TCCs técnicos, observe especialmente se a interface comunica o estado do pro
 
 | Item | Definição |
 |---|---|
-| Versão avaliada | Protótipo desenvolvido no Figma e documentado na Entrega 11, de 29/11/2026 |
+| Versão avaliada | Protótipo desenvolvido no Figma|
 | Telas/estados | F01 a F20 e tela inicial da funcionária, totalizando 21 telas |
 | Fluxos | M01: Recuperação de uma mochila perdida, contemplando T01, T02 e T03 |
 | Dispositivo/viewport | Interface de aplicativo móvel |
@@ -78,7 +78,7 @@ Ao justificar, considere **frequência, impacto e persistência** do problema no
 
 ---
 
-## Avaliador A01 — {{nome}}
+## Avaliador A01 — Karen Moraes
 
 ### 4. Matriz de cobertura das 10 heurísticas
 
@@ -91,7 +91,7 @@ Ao justificar, considere **frequência, impacto e persistência** do problema no
 | H05 | Prevenção de erros | Revisão das informações antes do registro definitivo, comparação de itens e confirmação de propriedade e devolução. | T02: F13; T03: F15, F16 e F17. | Reduz a possibilidade de registros incorretos, associações indevidas e devoluções equivocadas. | Evidenciada |
 | H06 | Reconhecimento em vez de memorização | Exibição das opções de navegação, filtros, resultados de busca, detalhes dos objetos e possíveis correspondências. | T01: F01, F02, F04 e F07; T02 e T03: F14, F15 e F16. | Reduz a carga cognitiva ao disponibilizar informações necessárias à tomada de decisão. | Evidenciada |
 | H07 | Flexibilidade e eficiência de uso | Acesso direto às tarefas principais, utilização de filtros, consulta a solicitações e possibilidade de salvar rascunhos. | F01, F02, F11, F12, F19 e F20. | Reduz etapas desnecessárias e permite adequar a interação à disponibilidade e às necessidades do usuário. | Parcial |
-| H08 | Design estético e minimalista | Organização das tarefas em telas dedicadas e apresentação progressiva das informações ao longo dos fluxos. | T01, T02 e T03. | Busca concentrar a atenção do usuário nas informações e ações relevantes para cada etapa. | Requer validação visual |
+| H08 | Design estético e minimalista | Organização das tarefas em telas dedicadas e apresentação progressiva das informações ao longo dos fluxos. | T01, T02 e T03. | Busca concentrar a atenção do usuário nas informações e ações relevantes para cada etapa. | Parcial — violação V01 identificada |
 | H09 | Auxílio no reconhecimento, diagnóstico e recuperação de erros | Tratamento de conexão instável, opção de tentar novamente, ausência de resultados e possibilidade de editar os critérios de busca. | T01: estados alternativos de busca. | Oferece alternativas para recuperar a interação diante de falhas ou resultados insatisfatórios. | Evidenciada |
 | H10 | Ajuda e documentação | Orientações contextuais durante a execução das tarefas e disponibilização de informações de apoio ao usuário. | T01, T02 e T03. | Auxilia a compreensão dos procedimentos e das ações necessárias à conclusão das tarefas. | Requer validação |
 
@@ -138,22 +138,67 @@ Problemas iguais ou muito semelhantes encontrados por avaliadores diferentes dev
 | HC09 | V01 (A01) | H8 | Uso de linguagem acadêmica nas telas iniciais do aplicativo | 1 | Baixa | A definir |
 
 A consolidação preliminar reúne nove problemas de usabilidade, sendo cinco de severidade 3, três de severidade 2 e um de severidade 1
+
 ## 8. Síntese e plano de melhoria
 
-- Quantidade de problemas por heurística e severidade.
-- Problemas críticos/graves que bloqueiam teste ou release.
-- Padrões recorrentes entre telas.
-- Correções que serão feitas antes/para a avaliação com usuários.
+### Distribuição dos problemas por heurística e severidade
+
+| Heurística | Severidade 1 | Severidade 2 | Severidade 3 | Severidade 4 | Total |
+|---|---:|---:|---:|---:|---:|
+| H1 — Visibilidade do estado do sistema | 0 | 2 | 1 | 0 | 3 |
+| H2 — Correspondência entre o sistema e o mundo real | 0 | 0 | 0 | 0 | 0 |
+| H3 — Controle e liberdade do usuário | 0 | 0 | 1 | 0 | 1 |
+| H4 — Consistência e padrões | 0 | 0 | 1 | 0 | 1 |
+| H5 — Prevenção de erros | 0 | 0 | 2 | 0 | 2 |
+| H6 — Reconhecimento em vez de memorização | 0 | 1 | 0 | 0 | 1 |
+| H7 — Flexibilidade e eficiência de uso | 0 | 0 | 0 | 0 | 0 |
+| H8 — Estética e design minimalista | 1 | 0 | 0 | 0 | 1 |
+| H9 — Reconhecimento, diagnóstico e recuperação de erros | 0 | 0 | 0 | 0 | 0 |
+| H10 — Ajuda e documentação | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **1** | **3** | **5** | **0** | **9** |
+
+Foram registradas nove violações, com maior concentração nas heurísticas de visibilidade do estado do sistema e prevenção de erros
+
+Não foram registrados problemas de severidade 4, e a H10 permanece pendente de validação
+
+### Problemas de maior impacto
+
+Os problemas de severidade 3 estão relacionados à confirmação de propriedade, à devolução do item, à definição do local de guarda, à consulta ao histórico e à retomada do rascunho
+
+Esses problemas devem ser priorizados antes da avaliação com usuários, pois comprometem a continuidade das tarefas, a confiabilidade das informações e a segurança da devolução dos objetos
+
+### Padrões recorrentes
+
+- Ausência de confirmação ou de informações suficientes sobre o resultado das ações realizadas
+- Possibilidade de concluir etapas com informações pendentes
+- Inconsistência entre os dados apresentados em diferentes telas
+- Dificuldade para identificar ou executar determinadas ações da interface
+
+### Plano de melhoria
+
+| Prioridade | Achados | Correção prevista | Telas |
+|---|---|---|---|
+| Alta | V05 | Impedir a confirmação de propriedade enquanto houver pendências e permitir a solicitação de complemento | F16 |
+| Alta | V06 | Exigir a identificação do responsável institucional antes da confirmação da devolução | F17 |
+| Alta | V07 | Informar o local de guarda e o responsável pelo recebimento ou indicar que o encaminhamento permanece pendente | F13 e F14 |
+| Alta | V08 | Corrigir os identificadores e os estados apresentados no histórico de acordo com a solicitação consultada | F11, F18 e F19 |
+| Alta | V09 | Corrigir a interação de retomada do rascunho, preservando os dados preenchidos | F12 e F20 |
+| Baixa | V02 | Exibir mensagens de instabilidade somente quando houver falha ou demora excepcional | F03 |
+| Baixa | V03 | Apresentar a confirmação do salvamento da busca e o código da solicitação | F05 e F11 |
+| Baixa | V04 | Incluir uma indicação visual de que os cartões permitem acessar a comparação dos relatos | F15 |
+| Baixa | V01 | Substituir as referências ao protótipo de papel por orientações relacionadas às tarefas do aplicativo | F01 e início da funcionária |
+
+Após as correções, deverão ser executados novamente os fluxos T01, T02 e T03, incluindo os estados alternativos, para verificar se os problemas identificados foram resolvidos e se as alterações não comprometeram as interações existentes
 
 ## Checklist
 
-- [ ] Cada integrante fez uma inspeção completa e identificada.
-- [ ] Todas as telas/estados relevantes foram examinados.
-- [ ] Estados administrativos, filtros, relatórios, históricos, processamento e erros foram incluídos quando existentes.
-- [ ] A inspeção avaliou a interface/protótipo, não o mérito técnico do algoritmo/modelo.
-- [ ] H1–H10 aparecem na matriz de cobertura de cada avaliador.
-- [ ] Parte de violações contém apenas violações, sem “forçar” exemplos.
-- [ ] Todo problema tem print/localização e contexto.
-- [ ] Severidade possui justificativa, não apenas número.
-- [ ] Recomendação resolve a causa ou reduz o impacto.
-- [ ] Achados duplicados foram consolidados ao final.
+- [x] Cada integrante fez uma inspeção completa e identificada.
+- [x] Todas as telas/estados relevantes foram examinados.
+- [x] Estados administrativos, filtros, relatórios, históricos, processamento e erros foram incluídos quando existentes.
+- [x] A inspeção avaliou a interface/protótipo, não o mérito técnico do algoritmo/modelo.
+- [x] H1–H10 aparecem na matriz de cobertura de cada avaliador.
+- [x] Parte de violações contém apenas violações, sem “forçar” exemplos.
+- [x] Todo problema tem print/localização e contexto.
+- [x] Severidade possui justificativa, não apenas número.
+- [x] Recomendação resolve a causa ou reduz o impacto.
+- [x] Achados duplicados foram consolidados ao final.
